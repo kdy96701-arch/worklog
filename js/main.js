@@ -141,7 +141,7 @@ function timerCard() {
     <div class="timer" data-clock></div>
     <button class="link" data-act="editTimer">${fullDate(L.dateOf(timer.startedAt))} ${L.timeOf(timer.startedAt)} 시작 <span data-rest></span> · 수정</button>
     <div class="cols"><button data-act="pause">${timer.pausedAt ? '재개' : '일시정지'}</button><button class="primary" data-act="stop">업무 종료</button></div>
-    <div class="mute center-text">진행 중인 시간은 종료하면 오늘 합계에 더해집니다.</div></section>`;
+    <div class="mute center-text">진행 중인 시간은 종료하면 ${L.dateOf(timer.startedAt) === today() ? '오늘' : dateLabel(L.dateOf(timer.startedAt))} 합계에 더해집니다.</div></section>`;
 }
 function tick() {
   if (today() !== lastDay) { onNewDay(); if (!sheet().open) render(); }
